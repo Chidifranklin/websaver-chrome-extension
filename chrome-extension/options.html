@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSaver One-Click Auto-Fill — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>WebSaver Auto-Fill Settings</h1>
+        <p>Configure background autofill behavior, category rules, and optional selector overrides.</p>
+      </header>
+
+      <form id="settings-form" class="card">
+        <section class="section">
+          <h2>Destination &amp; Background Tab</h2>
+          <label class="field">
+            <span>Target WebSaver URL</span>
+            <input type="url" id="targetUrl" required placeholder="https://websaver.ai.studio" />
+          </label>
+          <div class="row">
+            <label class="checkbox">
+              <input type="checkbox" id="autoCloseTab" />
+              <span>Automatically close background tab after saving</span>
+            </label>
+            <label class="field compact">
+              <span>Auto-close delay (ms)</span>
+              <input type="number" id="autoCloseDelayMs" min="800" max="15000" step="100" />
+            </label>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" id="showInPageToast" />
+            <span>Show brief confirmation toast on the active webpage</span>
+          </label>
+        </section>
+
+        <section class="section">
+          <h2>Category &amp; Goal Defaults</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span>Default fallback category</span>
+              <input type="text" id="defaultCategory" placeholder="Reference" />
+            </label>
+            <label class="field">
+              <span>Goal template ({{topic}}, {{title}}, {{domain}}, {{category}})</span>
+              <input type="text" id="goalTemplate" placeholder="Researching {{topic}} on {{domain}}" />
+            </label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Optional CSS Selector Overrides</h2>
+          <p class="hint">Leave blank to use automatic semantic label matching for WebSaver form fields.</p>
+          <div class="grid-2">
+            <label class="field">
+              <span>Web link URL selector</span>
+              <input type="text" id="selUrl" placeholder="Auto-detect" />
+            </label>
+            <label class="field">
+              <span>Website Name/title selector</span>
+              <input type="text" id="selTitle" placeholder="Auto-detect" />
+            </label>
+            <label class="field">
+              <span>Category selector</span>
+              <input type="text" id="selCategory" placeholder="Auto-detect" />
+            </label>
+            <label class="field">
+              <span>Website Description selector</span>
+              <input type="text" id="selDescription" placeholder="Auto-detect" />
+            </label>
+            <label class="field">
+              <span>What I was doing / my goal selector</span>
+              <input type="text" id="selGoal" placeholder="Auto-detect" />
+            </label>
+            <label class="field">
+              <span>Save website link button selector</span>
+              <input type="text" id="selSubmit" placeholder="Auto-detect" />
+            </label>
+          </div>
+        </section>
+
+        <footer class="actions">
+          <button type="submit" class="btn-primary">Save Settings</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </footer>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

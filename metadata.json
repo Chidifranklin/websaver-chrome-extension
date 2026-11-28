@@ -1,0 +1,6 @@
+{
+  "name": "WebSaver Auto-Fill Extension Studio",
+  "description": "Manifest V3 Google Chrome extension builder, live simulator, and packager that extracts active webpage metadata and automatically fills and submits https://websaver.ai.studio in the background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
